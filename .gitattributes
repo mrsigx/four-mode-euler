@@ -1,0 +1,6 @@
+paper.pdf -text
+paper-source.zip -text
+paper.tex -text
+anc/** -text
+README.md text eol=lf
+SHA256SUMS text eol=lf
