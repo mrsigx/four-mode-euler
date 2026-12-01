@@ -1,5 +1,7 @@
 # A circulation obstruction for a four-mode family of self-similar Euler profiles
 
+[![Circulation Certificate Suite](https://github.com/mrsigx/four-mode-euler/actions/workflows/verify.yml/badge.svg)](https://github.com/mrsigx/four-mode-euler/actions/workflows/verify.yml)
+
 **Brandon Hacker, Null Limit Co**  
 Public release, November 29, 2026. Manuscript dated November 22, 2026.
 
@@ -29,3 +31,8 @@ The first command encloses all 196 entries of the circulation matrix with ration
 Brandon Hacker personally funded this research for Null Limit Co and directed the testing and review. He used ChatGPT (OpenAI), Claude (Anthropic), and Gemini (Google) to help develop and check the mathematical arguments and code, and to prepare the manuscript.
 
 For inquiries about funded follow-up work, [contact Null Limit](https://nulllimit.co/#consulting).
+
+## License
+
+- **Verification code (`anc/`, `.github/`):** Licensed under either [Apache License, Version 2.0](LICENSE-APACHE) or [MIT License](LICENSE-MIT), at your option.
+- **Manuscript (`paper.tex`, `paper.pdf`):** Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0).

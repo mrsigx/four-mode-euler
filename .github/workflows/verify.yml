@@ -1,0 +1,45 @@
+name: Circulation Certificate Suite
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-certificate:
+    name: Checksums, ZIP parity & exact-rational certificate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SHA256SUMS and archive byte parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("paper-source.zip", "r") as zf:
+              assert zf.testzip() is None
+              for n in zf.namelist():
+                  if n.endswith("/"):
+                      continue
+                  if Path(n).is_file():
+                      assert Path(n).read_bytes() == zf.read(n), f"Mismatch on {n}"
+          print("Archive CRC and repo parity verified.")
+          PY
+      - name: Run rational circulation certificate, Stokes oracle & negative controls
+        working-directory: anc
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B check_d2_four_mode_exclusion.py
+          python3 -I -B oracle.py
+          python3 -I -B test_checker_controls.py
