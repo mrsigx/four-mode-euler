@@ -14,8 +14,8 @@ jobs:
     name: Checksums, ZIP parity & exact-rational certificate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Verify SHA256SUMS and archive byte parity
@@ -23,18 +23,8 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum -c SHA256SUMS
-          python3 -I -B - <<'PY'
-          import zipfile
-          from pathlib import Path
-          with zipfile.ZipFile("paper-source.zip", "r") as zf:
-              assert zf.testzip() is None
-              for n in zf.namelist():
-                  if n.endswith("/"):
-                      continue
-                  if Path(n).is_file():
-                      assert Path(n).read_bytes() == zf.read(n), f"Mismatch on {n}"
-          print("Archive CRC and repo parity verified.")
-          PY
+          python3 -I -B .github/scripts/verify_archive_parity.py paper-source.zip .
+          python3 -I -B .github/scripts/verify_archive_parity.py --self-test
       - name: Run rational circulation certificate, Stokes oracle & negative controls
         working-directory: anc
         shell: bash

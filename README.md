@@ -7,6 +7,8 @@ Public release, November 29, 2026. Manuscript dated November 22, 2026.
 
 [Read the paper (PDF)](paper.pdf) · [Download the TeX source and checker (ZIP)](paper-source.zip) · [Null Limit publication](https://nulllimit.co/publications/four-mode-euler/)
 
+This is a research preprint. The automated checks reproduce the finite certificate and its controls; they are not an independent referee report on the full proof.
+
 ## Result
 
 For a stationary three-dimensional incompressible Euler profile, the pressure gradient integrates to zero around any closed loop. At spatial similarity exponent 4/9, fourteen fixed square loops detect a nonzero momentum residual for every nonzero member of an explicit four-mode family. The obstruction persists on the cube [-1, 1]³ when a perturbation and its first derivative each have supremum norm at most M/100000, where M is the largest absolute base coefficient. The derivative uses the Frobenius norm. The perturbation may break the original symmetries. The paper also gives a sharp lower bound of 17|c₂|/3 on a quadratic vorticity residual coefficient for the unperturbed fields.
@@ -25,6 +27,8 @@ python -I -B test_checker_controls.py
 The first command encloses all 196 entries of the circulation matrix with rational arithmetic and verifies a maximum row-sum norm below 280 for its inverse. The second independently checks one signed circulation by Stokes’ theorem. The third tests that the checker rejects deliberately corrupted inputs. [Checker documentation](anc/README.md)
 
 [SHA-256 checksums](SHA256SUMS) identify the PDF and source archive in this release. The paper cites [Dylan Z. Liu’s related preprint](https://doi.org/10.5281/zenodo.23461703) for the whole-space comparison.
+
+Under its stated hypotheses, Liu's theorem also implies the whole-space exclusion. This paper supplies an explicit cube-local perturbation radius and a sharp residual bound through its own estimates.
 
 ## Credits
 
